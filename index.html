@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>График домашних дежурств</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header>
+    <h1>График домашних дежурств</h1>
+  </header>
+
+  <main>
+    <div id="message" class="message" role="status"></div>
+
+    <section id="server-section" class="card" hidden>
+      <h2>Адрес сервера</h2>
+      <form id="server-form" class="row">
+        <input id="server-input" type="text" placeholder="localhost:8080" required>
+        <button type="submit">Подключиться</button>
+      </form>
+      <p class="hint">Адрес сохраняется в браузере (localStorage).</p>
+    </section>
+
+    <div id="app" hidden>
+      <p class="server-line">
+        Сервер: <code id="current-server"></code>
+        <button id="change-server" type="button" class="link">сменить</button>
+      </p>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Участники</h2>
+          <ul id="members" class="list"></ul>
+          <form id="member-form" class="row">
+            <input id="member-name" type="text" placeholder="Имя" maxlength="50" required>
+            <button type="submit">Добавить</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Дела</h2>
+          <ul id="chores" class="list"></ul>
+          <form id="chore-form" class="row">
+            <input id="chore-name" type="text" placeholder="Название" maxlength="50" required>
+            <input id="chore-period" type="number" min="1" max="365" value="1" title="Раз в сколько дней" required>
+            <button type="submit">Добавить</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Составить график</h2>
+        <form id="generate-form" class="row">
+          <label>С даты <input id="start-date" type="date" required></label>
+          <label>Дней <input id="days" type="number" min="1" max="366" value="7" required></label>
+          <button type="submit">Составить</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>График</h2>
+        <div id="schedule"></div>
+      </section>
+
+      <section class="card">
+        <h2>Статистика</h2>
+        <ul id="stats" class="list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
